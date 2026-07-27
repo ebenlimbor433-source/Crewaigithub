@@ -1,6 +1,7 @@
 """Tests for async agent executor functionality."""
 
 import asyncio
+import threading
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock, Mock, patch
 
@@ -418,6 +419,33 @@ class TestAsyncLLMResponseHelper:
 
         mock_llm.acall.assert_called_once()
         assert result == "LLM response"
+
+    @pytest.mark.asyncio
+    async def test_aget_llm_response_offloads_sync_only_llm(self) -> None:
+        """Sync-only custom LLMs should run in a worker thread."""
+        from crewai.utilities.agent_utils import aget_llm_response
+        from crewai_core.printer import Printer
+
+        caller_thread = threading.get_ident()
+        call_threads: list[int] = []
+        mock_llm = MagicMock()
+        mock_llm.acall = AsyncMock(side_effect=NotImplementedError)
+
+        def sync_call(*args: Any, **kwargs: Any) -> str:
+            call_threads.append(threading.get_ident())
+            return "LLM response"
+
+        mock_llm.call.side_effect = sync_call
+
+        result = await aget_llm_response(
+            llm=mock_llm,
+            messages=[{"role": "user", "content": "test"}],
+            callbacks=[],
+            printer=Printer(),
+        )
+
+        assert result == "LLM response"
+        assert call_threads and call_threads[0] != caller_thread
 
     @pytest.mark.asyncio
     async def test_aget_llm_response_raises_on_empty_response(self) -> None:
