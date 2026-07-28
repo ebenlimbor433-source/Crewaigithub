@@ -1412,7 +1412,7 @@ class AgentExecutor(Flow[AgentExecutorState], BaseAgentExecutor):
             return "parsed"
 
         try:
-            enforce_rpm_limit(self.request_within_rpm_limit)
+            await asyncio.to_thread(enforce_rpm_limit, self.request_within_rpm_limit)
 
             effective_response_model = (
                 None if self.original_tools else self.response_model
@@ -1505,7 +1505,7 @@ class AgentExecutor(Flow[AgentExecutorState], BaseAgentExecutor):
             # 2. Return tool calls (possibly same ones, or different ones)
             self.state.pending_tool_calls.clear()
 
-            enforce_rpm_limit(self.request_within_rpm_limit)
+            await asyncio.to_thread(enforce_rpm_limit, self.request_within_rpm_limit)
 
             # Call LLM with native tools
             answer = await aget_llm_response(

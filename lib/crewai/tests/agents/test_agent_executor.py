@@ -511,6 +511,53 @@ class TestAgentExecutor:
         executor.llm.call.assert_not_called()
 
     @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        ("router_name", "llm_response", "expected_result"),
+        [
+            (
+                "call_llm_and_parse",
+                "Thought: done\nFinal Answer: complete",
+                "parsed",
+            ),
+            ("call_llm_native_tools", "complete", "native_finished"),
+        ],
+    )
+    async def test_async_llm_routers_offload_rpm_limit(
+        self,
+        mock_dependencies,
+        router_name,
+        llm_response,
+        expected_result,
+    ):
+        """Async LLM routers should run a synchronous RPM limiter in a worker."""
+        caller_thread = threading.get_ident()
+        rpm_threads: list[int] = []
+
+        def check_rpm_limit() -> bool:
+            rpm_threads.append(threading.get_ident())
+            return True
+
+        executor = _build_executor(
+            **mock_dependencies,
+            callbacks=[],
+            request_within_rpm_limit=check_rpm_limit,
+        )
+        executor._openai_tools = [
+            {"type": "function", "function": {"name": "lookup"}}
+        ]
+        executor.state.messages = [{"role": "user", "content": "Answer the task"}]
+
+        with patch(
+            "crewai.experimental.agent_executor.aget_llm_response",
+            new_callable=AsyncMock,
+            return_value=llm_response,
+        ):
+            result = await getattr(executor, router_name)()
+
+        assert result == expected_result
+        assert rpm_threads and rpm_threads[0] != caller_thread
+
+    @pytest.mark.asyncio
     async def test_call_llm_native_tools_does_not_pass_response_model_with_tools(
         self, mock_dependencies
     ):

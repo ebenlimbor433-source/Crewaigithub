@@ -622,7 +622,13 @@ async def aget_llm_response(
         Exception: If an error occurs.
         ValueError: If the response is None or empty.
     """
-    messages = _prepare_llm_call(executor_context, messages, printer, verbose=verbose)
+    messages = await asyncio.to_thread(
+        _prepare_llm_call,
+        executor_context,
+        messages,
+        printer,
+        verbose=verbose,
+    )
 
     try:
         answer = await llm.acall(
@@ -646,8 +652,12 @@ async def aget_llm_response(
             response_model=response_model,
         )
 
-    return _validate_and_finalize_llm_response(
-        answer, executor_context, printer, verbose=verbose
+    return await asyncio.to_thread(
+        _validate_and_finalize_llm_response,
+        answer,
+        executor_context,
+        printer,
+        verbose=verbose,
     )
 
 
