@@ -14,7 +14,7 @@ mode: "wide"
   frameBorder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowFullScreen
-/>
+></iframe>
 
 ## What is Neatlogs?
 
@@ -60,7 +60,7 @@ Agent failures rarely throw exceptions. They produce wrong outputs, miss tool ca
     import neatlogs
 
     neatlogs.init(
-        api_key=os.environ["NEATLOGS_API_KEY"],
+        api_key=os.getenv("NEATLOGS_API_KEY"),
         workflow_name="my-agent",
         instrumentations=["crewai"],
     )
@@ -107,7 +107,7 @@ Agent failures rarely throw exceptions. They produce wrong outputs, miss tool ca
   <Card title="Neatlogs Docs" icon="book" href="https://docs.neatlogs.com/">
     Full SDK reference and integration guides
   </Card>
-  <Card title="Dashboard & API Key" icon="key" href="https://neatlogs.com/?utm_source=crewAI-docs">
+  <Card title="Dashboard & API Key" icon="key" href="https://app.neatlogs.com/">
     Create a project and get your API key
   </Card>
   <Card title="GitHub SDK" icon="github" href="https://github.com/NeatLogs/neatlogs">
