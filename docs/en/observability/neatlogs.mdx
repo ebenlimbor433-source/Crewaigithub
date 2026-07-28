@@ -18,18 +18,6 @@ mode: "wide"
 
 ## What is Neatlogs?
 
-{/* ADD YOUTUBE VIDEO HERE - team to provide URL */}
-{/*
-<iframe
-  className="w-full aspect-video rounded-xl"
-  src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-  title="What is Neatlogs"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowFullScreen
-/>
-*/}
-
 Agent failures rarely throw exceptions. They produce wrong outputs, miss tool calls, or hallucinate. Neatlogs gives your team the full picture: what the agent decided, why, and where it went wrong.
 
 <CardGroup cols={2}>
@@ -73,7 +61,6 @@ Agent failures rarely throw exceptions. They produce wrong outputs, miss tool ca
 
     neatlogs.init(
         api_key=os.environ["NEATLOGS_API_KEY"],
-        endpoint=os.environ["NEATLOGS_ENDPOINT"],
         workflow_name="my-agent",
         instrumentations=["crewai"],
     )
