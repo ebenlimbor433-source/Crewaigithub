@@ -4,6 +4,276 @@ description: "Atualizações de produto, melhorias e correções do CrewAI"
 icon: "clock"
 mode: "wide"
 ---
+<Update label="31 jul 2026">
+  ## v1.15.10
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.10)
+
+  ## O que Mudou
+
+  ### Funcionalidades
+  - Coletar eventos de uso de habilidades
+
+  ### Documentação
+  - Remover documentação AMP migrada
+  - Atualizar diretrizes de relatórios de segurança
+  - Snapshot e changelog para v1.15.9
+
+  ## Contributors
+
+  @gvieira, @joaomdmoura, @theCyberTech
+
+</Update>
+
+<Update label="29 jul 2026">
+  ## v1.15.9
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.9)
+
+  ## O que mudou
+
+  ### Recursos
+  - Exibir falhas de ferramentas em vez de relatá-las como sucesso
+  - Emitir FlowFailedEvent quando uma execução de fluxo falha
+  - Implementar divulgação progressiva para habilidades
+
+  ### Documentação
+  - Atualizar snapshot e changelog para v1.15.8
+
+  ## Contributors
+
+  @github-actions[bot], @joaomdmoura, @lorenzejay, @lucasgomide
+
+</Update>
+
+<Update label="28 jul 2026">
+  ## v1.15.8
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.8)
+
+  ## O que Mudou
+
+  ### Funcionalidades
+  - Adicionar WaitTool para pausar em trabalhos de longa duração.
+
+  ### Correções de Bugs
+  - Corrigir FileWriterTool para gravações e abordar problemas no arquivo ferramenta.
+  - Marcar E2B_API_KEY como uma variável de ambiente obrigatória para ferramentas E2B.
+
+  ### Documentação
+  - Atualizar orientações sobre a disponibilidade do modelo.
+
+  ## Contribuidores
+
+  @github-actions[bot], @joaomdmoura, @lucasgomide, @oalami, @thiagomoretto
+
+</Update>
+
+<Update label="26 jul 2026">
+  ## v1.15.7
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.7)
+
+  ## O que Mudou
+
+  ### Correções de Bugs
+  - Resolver habilidades de registro através do cliente CrewAI+ do runtime
+  - Recuperar das ferramentas GPT-5.6 + reasoning_effort 400
+  - Fazer chamadas de ferramentas funcionarem no caminho da API de Respostas
+  - Roteirizar modelos apenas de respostas em vez de falhar com 404
+  - Atualizar bedrock-agentcore para corrigir CVE-2026-16796
+
+  ### Observabilidade
+  - Emitir eventos de uso de habilidades em tempo de execução para observabilidade
+
+  ### Documentação
+  - Adicionar snapshot e changelog para v1.15.7a1
+
+  ## Contributors
+
+  @alex-clawd, @joaomdmoura, @lorenzejay
+
+</Update>
+
+<Update label="26 jul 2026">
+  ## v1.15.7a1
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.7a1)
+
+  ## O Que Mudou
+
+  ### Correções de Bugs
+  - Corrigir a resolução de habilidades do registro através do cliente CrewAI+ do runtime.
+  - Recuperar dos erros 400 de tools e reasoning_effort do GPT-5.6.
+  - Fazer a chamada de ferramentas funcionar no caminho da API de Respostas.
+  - Roteirizar modelos apenas de respostas para evitar erros 404.
+  - Atualizar a dependência bedrock-agentcore para corrigir o CVE-2026-16796.
+
+  ### Observabilidade
+  - Emitir eventos de uso de habilidades em tempo de execução para melhorar a observabilidade.
+
+  ### Documentação
+  - Atualizações de snapshot e changelog para a versão 1.15.6.
+
+  ## Contributors
+
+  @alex-clawd, @joaomdmoura, @lorenzejay
+
+</Update>
+
+<Update label="24 jul 2026">
+  ## v1.15.6
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.6)
+
+  ## O que mudou
+
+  ### Correções de Bugs
+  - Corrigir a detecção de blocos de uso da ferramenta de pré-visualização da Anthropic.
+  - Preservar os nomes das propriedades do esquema de ferramenta estrito.
+  - Disparar o hook execution_end em execuções de equipe e fluxo com falha.
+  - Lidar com get_agent assíncrono em load_agent_from_repository.
+  - Corrigir problemas de resolução de dependências.
+
+  ### Documentação
+  - Snapshot e changelog para v1.15.5.
+
+  ## Contributors
+
+  @alex-clawd, @iris-clawd, @lorenzejay, @lucasgomide, @theCyberTech, @vinibrsl
+
+</Update>
+
+<Update label="20 jul 2026">
+  ## v1.15.5
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.5)
+
+  ## O Que Mudou
+
+  ### Funcionalidades
+  - Autenticar downloads do registro de habilidades
+
+  ### Documentação
+  - Atualizar snapshot e changelog para v1.15.4
+
+  ## Contribuidores
+
+  @vinibrsl
+
+</Update>
+
+<Update label="17 jul 2026">
+  ## v1.15.4
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.4)
+
+  ## O que Mudou
+
+  ### Funcionalidades
+  - Promover o Repositório de Habilidades para fora do status experimental
+
+  ### Documentação
+  - Adicionar Fluxos na documentação do Studio
+
+  ## Contribuidores
+
+  @jessemiller, @joaomdmoura, @vinibrsl
+
+</Update>
+
+<Update label="16 jul 2026">
+  ## v1.15.3
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.3)
+
+  ## O que Mudou
+
+  ### Funcionalidades
+  - Adicionar parâmetro de ID da organização ao cliente PlusAPI
+  - Adicionar pontos de interceptação de etapas e reformular a documentação dos hooks de execução em torno de @on
+  - Conectar pontos de interceptação de limite de execução
+  - Adicionar despachador de hook de interceptação genérico
+  - Executar fluxos declarativos na TUI (fallback de terminal sem interface gráfica)
+
+  ### Correções de Bugs
+  - Sincronizar evento de kickoff-completed com o resultado do hook OUTPUT
+  - Corrigir atributos de agente de repositório nulos
+  - Garantir que os hooks after_llm_call não quebrem a execução de ferramentas nativas
+  - Evitar duplicação da resposta da rodada quando um manipulador corta o histórico
+  - Tornar o cache de resultados de ferramentas opcional em vez de ativado por padrão
+  - Parar de reescrever a descrição da ferramenta criada na construção
+  - Expor o uso de tokens sob ambos os nomes nos resultados de agente e equipe
+  - Relatar métricas de uso por chamada nos resultados de kickoff
+  - Parar de reproduzir a intenção da rodada anterior quando route_turn() retorna um valor falso
+
+  ### Documentação
+  - Atualizar o agrupamento de hooks de execução e documentar todos os contextos de hooks
+
+  ## Contribuidores
+
+  @joaomdmoura, @lorenzejay, @lucasgomide, @vinibrsl
+
+</Update>
+
+<Update label="16 jul 2026">
+  ## v1.15.3a2
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.3a2)
+
+  ## O que Mudou
+
+  ### Correções de Bugs
+  - Corrigir a sincronização do evento kickoff-completed com o resultado do hook OUTPUT
+
+  ### Documentação
+  - Atualizar snapshot e changelog para v1.15.3a1
+
+  ### Atualizações de Dependências
+  - Atualizar setuptools para 0.83.0 para resolver PYSEC-2026-3447
+
+  ## Contributors
+
+  @lucasgomide, @vinibrsl
+
+</Update>
+
+<Update label="16 jul 2026">
+  ## v1.15.3a1
+
+  [Ver release no GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.3a1)
+
+  ## O que Mudou
+
+  ### Recursos
+  - Adicionar parâmetro de ID da organização ao cliente PlusAPI.
+  - Adicionar pontos de interceptação de etapas e reformular a documentação dos hooks de execução em torno de `@on`.
+  - Conectar pontos de interceptação de limites de execução.
+  - Adicionar despachador genérico de hooks de interceptação.
+  - Executar fluxos declarativos na TUI (fallback de terminal sem cabeça).
+  - Melhorar URLs personalizadas do OpenAI.
+
+  ### Correções de Bugs
+  - Corrigir atributos de agente de repositório nulos.
+  - Corrigir hooks `after_llm_call` para evitar quebrar a execução de ferramentas nativas.
+  - Parar de adicionar a resposta da rodada duas vezes quando um manipulador reduz o histórico.
+  - Tornar o cache de resultados de ferramentas opcional em vez de ativado por padrão.
+  - Parar de reescrever a descrição da ferramenta autoral na construção.
+  - Expor o uso de tokens sob ambos os nomes nos resultados de agente e equipe.
+  - Relatar métricas de uso por chamada nos resultados de início.
+  - Parar de reproduzir a intenção da rodada anterior quando `route_turn()` retorna um valor falso.
+  - Esvaziar gravações de memória antes dos eventos de início e conclusão de fluxo.
+
+  ### Documentação
+  - Agrupar hooks de execução e documentar todos os contextos de hooks.
+  - Atualizar a documentação para hooks de execução.
+
+  ## Contribuidores
+
+  @joaomdmoura, @lorenzejay, @lucasgomide, @vinibrsl
+
+</Update>
+
 <Update label="07 jul 2026">
   ## v1.15.2
 

@@ -4,6 +4,276 @@ description: "Product updates, improvements, and bug fixes for CrewAI"
 icon: "clock"
 mode: "wide"
 ---
+<Update label="Jul 31, 2026">
+  ## v1.15.10
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.10)
+
+  ## What's Changed
+
+  ### Features
+  - Collect skill usage events
+
+  ### Documentation
+  - Remove migrated AMP documentation
+  - Update security reporting guidelines
+  - Snapshot and changelog for v1.15.9
+
+  ## Contributors
+
+  @gvieira, @joaomdmoura, @theCyberTech
+
+</Update>
+
+<Update label="Jul 29, 2026">
+  ## v1.15.9
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.9)
+
+  ## What's Changed
+
+  ### Features
+  - Surface tool failures instead of reporting them as success
+  - Emit FlowFailedEvent when a flow execution fails
+  - Implement progressive disclosure for skills
+
+  ### Documentation
+  - Update snapshot and changelog for v1.15.8
+
+  ## Contributors
+
+  @github-actions[bot], @joaomdmoura, @lorenzejay, @lucasgomide
+
+</Update>
+
+<Update label="Jul 28, 2026">
+  ## v1.15.8
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.8)
+
+  ## What's Changed
+
+  ### Features
+  - Add WaitTool for pausing on long-running jobs.
+
+  ### Bug Fixes
+  - Fix FileWriterTool writes and address rough edges in file tool.
+  - Mark E2B_API_KEY as a required env var for E2B tools.
+
+  ### Documentation
+  - Refresh model availability guidance.
+
+  ## Contributors
+
+  @github-actions[bot], @joaomdmoura, @lucasgomide, @oalami, @thiagomoretto
+
+</Update>
+
+<Update label="Jul 26, 2026">
+  ## v1.15.7
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.7)
+
+  ## What's Changed
+
+  ### Bug Fixes
+  - Resolve registry skills through the runtime's CrewAI+ client
+  - Recover from the GPT-5.6 tools + reasoning_effort 400
+  - Make tool calling work on the Responses API path
+  - Route responses-only models instead of failing with 404
+  - Bump bedrock-agentcore to patch CVE-2026-16796
+
+  ### Observability
+  - Emit skill usage events at runtime for observability
+
+  ### Documentation
+  - Add snapshot and changelog for v1.15.7a1
+
+  ## Contributors
+
+  @alex-clawd, @joaomdmoura, @lorenzejay
+
+</Update>
+
+<Update label="Jul 26, 2026">
+  ## v1.15.7a1
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.7a1)
+
+  ## What's Changed
+
+  ### Bug Fixes
+  - Fix registry skills resolution through the runtime's CrewAI+ client.
+  - Recover from the GPT-5.6 tools and reasoning_effort 400 errors.
+  - Make tool calling work on the Responses API path.
+  - Route responses-only models to prevent 404 errors.
+  - Bump bedrock-agentcore dependency to patch CVE-2026-16796.
+
+  ### Observability
+  - Emit skill usage events at runtime for improved observability.
+
+  ### Documentation
+  - Snapshot and changelog updates for version 1.15.6.
+
+  ## Contributors
+
+  @alex-clawd, @joaomdmoura, @lorenzejay
+
+</Update>
+
+<Update label="Jul 24, 2026">
+  ## v1.15.6
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.6)
+
+  ## What's Changed
+
+  ### Bug Fixes
+  - Fix detection of Anthropic preview tool-use blocks.
+  - Preserve strict tool schema property names.
+  - Dispatch execution_end hook on failed crew and flow executions.
+  - Handle async get_agent in load_agent_from_repository.
+  - Fix dependency resolution issues.
+
+  ### Documentation
+  - Snapshot and changelog for v1.15.5.
+
+  ## Contributors
+
+  @alex-clawd, @iris-clawd, @lorenzejay, @lucasgomide, @theCyberTech, @vinibrsl
+
+</Update>
+
+<Update label="Jul 20, 2026">
+  ## v1.15.5
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.5)
+
+  ## What's Changed
+
+  ### Features
+  - Authenticate skill registry downloads 
+
+  ### Documentation
+  - Update snapshot and changelog for v1.15.4
+
+  ## Contributors
+
+  @vinibrsl
+
+</Update>
+
+<Update label="Jul 17, 2026">
+  ## v1.15.4
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.4)
+
+  ## What's Changed
+
+  ### Features
+  - Promote Skills Repository out of experimental status
+
+  ### Documentation
+  - Add Flows in Studio documentation
+
+  ## Contributors
+
+  @jessemiller, @joaomdmoura, @vinibrsl
+
+</Update>
+
+<Update label="Jul 16, 2026">
+  ## v1.15.3
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.3)
+
+  ## What's Changed
+
+  ### Features
+  - Add organization ID parameter to PlusAPI client
+  - Add step interception points and rework execution hooks documentation around @on
+  - Wire execution-boundary interception points
+  - Add generic interception-hook dispatcher
+  - Run declarative flows on the TUI (headless terminal fallback)
+
+  ### Bug Fixes
+  - Sync kickoff-completed event with OUTPUT hook result
+  - Fix null repository agent attributes
+  - Ensure after_llm_call hooks do not break native tool execution
+  - Avoid double-append of the turn reply when a handler trims history
+  - Make tool-result caching opt-in instead of on by default
+  - Stop rewriting the authored tool description at construction
+  - Expose token usage under both names on agent and crew results
+  - Report per-call usage metrics on kickoff results
+  - Stop replaying previous turn's intent when route_turn() returns falsy
+
+  ### Documentation
+  - Update execution hooks grouping and document all hook contexts
+
+  ## Contributors
+
+  @joaomdmoura, @lorenzejay, @lucasgomide, @vinibrsl
+
+</Update>
+
+<Update label="Jul 16, 2026">
+  ## v1.15.3a2
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.3a2)
+
+  ## What's Changed
+
+  ### Bug Fixes
+  - Fix synchronization of kickoff-completed event with OUTPUT hook result
+
+  ### Documentation
+  - Update snapshot and changelog for v1.15.3a1
+
+  ### Dependency Updates
+  - Bump setuptools to 0.83.0 to address PYSEC-2026-3447
+
+  ## Contributors
+
+  @lucasgomide, @vinibrsl
+
+</Update>
+
+<Update label="Jul 16, 2026">
+  ## v1.15.3a1
+
+  [View release on GitHub](https://github.com/crewAIInc/crewAI/releases/tag/1.15.3a1)
+
+  ## What's Changed
+
+  ### Features
+  - Add organization ID parameter to PlusAPI client.
+  - Add step interception points and rework execution hooks documentation around `@on`.
+  - Wire execution-boundary interception points.
+  - Add generic interception-hook dispatcher.
+  - Run declarative flows on the TUI (headless terminal fallback).
+  - Improve custom OpenAI URLs.
+
+  ### Bug Fixes
+  - Fix null repository agent attributes.
+  - Fix `after_llm_call` hooks to prevent breaking native tool execution.
+  - Stop double-appending the turn reply when a handler trims history.
+  - Make tool-result caching opt-in instead of on by default.
+  - Stop rewriting the authored tool description at construction.
+  - Expose token usage under both names on agent and crew results.
+  - Report per-call usage metrics on kickoff results.
+  - Stop replaying the previous turn's intent when `route_turn()` returns falsy.
+  - Drain memory writes before kickoff and flow completion events.
+
+  ### Documentation
+  - Group execution hooks and document all hook contexts.
+  - Update documentation for execution hooks.
+
+  ## Contributors
+
+  @joaomdmoura, @lorenzejay, @lucasgomide, @vinibrsl
+
+</Update>
+
 <Update label="Jul 07, 2026">
   ## v1.15.2
 
