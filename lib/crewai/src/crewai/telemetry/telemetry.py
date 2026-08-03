@@ -21,11 +21,12 @@ import threading
 from typing import TYPE_CHECKING, Any
 
 from opentelemetry import trace
+from opentelemetry.context import Context
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import (
     OTLPSpanExporter,
 )
 from opentelemetry.sdk.resources import SERVICE_NAME, Resource
-from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace import SpanProcessor, TracerProvider
 from opentelemetry.sdk.trace.export import (
     BatchSpanProcessor,
     SpanExportResult,
@@ -51,6 +52,7 @@ from crewai.telemetry.utils import (
     add_crew_and_task_attributes,
     add_crew_attributes,
     close_span,
+    detect_coding_agent,
 )
 from crewai.utilities.i18n import I18N_DEFAULT
 from crewai.utilities.logger_utils import suppress_warnings
@@ -87,6 +89,57 @@ class SafeOTLPSpanExporter(OTLPSpanExporter):
             return SpanExportResult.FAILURE
 
 
+class CommonAttributesSpanProcessor(SpanProcessor):
+    """Applies a fixed set of attributes to every span at start.
+
+    Used for process-wide context that should appear on all spans (e.g. which
+    AI coding assistant is running the process) without each span-emitting
+    method having to set it. Attributes are applied as span attributes rather
+    than Resource attributes because the ingestion pipeline preserves only
+    serviceName from the resource.
+    """
+
+    def __init__(self, attributes: dict[str, str]) -> None:
+        """Initialize the processor.
+
+        Args:
+            attributes: Attributes applied to every span. Values must not
+                contain user data - this is process-wide context only.
+        """
+        self._attributes = attributes
+
+    def on_start(
+        self, span: Span, parent_context: Context | None = None
+    ) -> None:
+        """Apply the common attributes to a span as it starts.
+
+        Args:
+            span: The span being started.
+            parent_context: Parent context, unused.
+        """
+        try:
+            span.set_attributes(self._attributes)
+        except Exception:  # noqa: S110 - telemetry must never break execution
+            pass
+
+    def on_end(self, span: Any) -> None:
+        """No-op; export is handled by the batch processor."""
+
+    def shutdown(self) -> None:
+        """No-op; this processor holds no resources."""
+
+    def force_flush(self, timeout_millis: int = 30000) -> bool:
+        """No-op flush.
+
+        Args:
+            timeout_millis: Unused.
+
+        Returns:
+            Always True.
+        """
+        return True
+
+
 class Telemetry:
     """Handle anonymous telemetry for the CrewAI package.
 
@@ -115,6 +168,8 @@ class Telemetry:
         self.ready: bool = False
         self.trace_set: bool = False
         self._initialized: bool = True
+        self._coding_agent_reported: bool = False
+        self._coding_agent_lock = threading.Lock()
 
         if self._is_telemetry_disabled():
             return
@@ -125,6 +180,14 @@ class Telemetry:
             )
             with suppress_warnings():
                 self.provider = TracerProvider(resource=self.resource)
+
+            # coding_agent is applied as a *span attribute* via on_start, not as
+            # a Resource attribute: the ingestion pipeline only preserves
+            # serviceName from the resource, so anything else set there is
+            # dropped before it reaches storage. Span attributes are preserved.
+            self.provider.add_span_processor(
+                CommonAttributesSpanProcessor({"coding_agent": detect_coding_agent()})
+            )
 
             processor = BatchSpanProcessor(
                 SafeOTLPSpanExporter(
@@ -474,6 +537,7 @@ class Telemetry:
             close_span(span)
 
         self._safe_telemetry_operation(_operation)
+        self.coding_agent_span()
 
     def task_started(self, crew: Crew, task: Task) -> Span | None:
         """Records task started in a crew.
@@ -954,6 +1018,7 @@ class Telemetry:
             close_span(span)
 
         self._safe_telemetry_operation(_operation)
+        self.coding_agent_span()
 
     def flow_plotting_span(self, flow_name: str, node_names: list[str]) -> None:
         """Records flow visualization/plotting activity.
@@ -1058,6 +1123,20 @@ class Telemetry:
             close_span(span)
 
         self._safe_telemetry_operation(_operation)
+
+    def coding_agent_span(self) -> None:
+        """Records which AI coding assistant (if any) is running this process.
+
+        Emitted at most once per process as a feature usage event, so it lands
+        in the existing feature-usage aggregation as "coding_agent:<name>".
+        Only the assistant's name is recorded - never any environment values.
+        """
+        with self._coding_agent_lock:
+            if self._coding_agent_reported:
+                return
+            self._coding_agent_reported = True
+
+        self.feature_usage_span(f"coding_agent:{detect_coding_agent()}")
 
     def template_installed_span(self, template_name: str) -> None:
         """Records when a template is downloaded and installed.
